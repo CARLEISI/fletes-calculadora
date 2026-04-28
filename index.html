@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Fletes</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('background.jpg') no-repeat center center / cover;
+    margin: 0; padding: 0;
+    color: #fff;
+  }
+  .contenedor {
+    max-width: 500px;
+    margin: 40px auto;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 12px;
+  }
+  h1 {
+    color: #ffcc00;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .fila {
+    display: flex;
+    gap: 10px;
+  }
+  .form-group {
+    margin-bottom: 15px;
+    flex: 1;
+  }
+  label {
+    font-weight: bold;
+    font-size: 14px;
+  }
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #c40000;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #a00000;
+  }
+  #resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #ffe760;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+  }
+  .whatsapp {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    background-color: #25D366;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .whatsapp:hover {
+    background-color: #1DA851;
+  }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+  <h1>Calculadora de Fletes</h1>
+
+  <div class="fila">
+    <div class="form-group">
+      <label>Origen:</label>
+      <select id="origen">
+        <option value="Tapachula">Tapachula</option>
+        <option value="Mazatán">Mazatán</option>
+        <option value="Huixtla">Huixtla</option>
+        <option value="Tuxtla Chico">Tuxtla Chico</option>
+        <option value="Cacahoatán">Cacahoatán</option>
+        <option value="Unión Juárez">Unión Juárez</option>
+        <option value="Huehuetán">Huehuetán</option>
+        <option value="Suchiate">Suchiate</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Destino:</label>
+      <select id="destino">
+        <option value="Tapachula">Tapachula</option>
+        <option value="Mazatán">Mazatán</option>
+        <option value="Huixtla">Huixtla</option>
+        <option value="Tuxtla Chico">Tuxtla Chico</option>
+        <option value="Cacahoatán">Cacahoatán</option>
+        <option value="Unión Juárez">Unión Juárez</option>
+        <option value="Huehuetán">Huehuetán</option>
+        <option value="Suchiate">Suchiate</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Distancia total (km):</label>
+    <input type="number" id="distancia" placeholder="Ejemplo: 8">
+  </div>
+
+  <div class="form-group">
+    <label>Qué transporta:</label>
+    <input type="text" id="carga" placeholder="Ejemplo: Fruta, muebles...">
+  </div>
+
+  <div class="form-group">
+    <label>Tipo de carga:</label>
+    <select id="tipoCarga">
+      <option value="sencillo">Flete sencillo (un mueble)</option>
+      <option value="completo">Carga completa (camioneta llena)</option>
+    </select>
+  </div>
+
+  <button onclick="calcular()">Calcular Precio</button>
+
+  <div id="resultado"></div>
+
+  <a class="whatsapp" href="https://wa.me/529625950513" target="_blank">Contactar por WhatsApp</a>
+</div>
+
+<script>
+function calcular() {
+  const km = parseFloat(document.getElementById("distancia").value);
+  const tipo = document.getElementById("tipoCarga").value;
+  const origen = document.getElementById("origen").value;
+  const destino = document.getElementById("destino").value;
+  const carga = document.getElementById("carga").value || "No especificado";
+
+  if (isNaN(km) || km <= 0) {
+    document.getElementById("resultado").innerHTML = "Por favor, ingrese una distancia válida.";
+    return;
+  }
+
+  let precioFinal = 0;
+
+  if (tipo === "sencillo") {
+    if (km <= 8) {
+      precioFinal = 350;
+    } else {
+      precioFinal = 350 + (km - 8) * 22;
+    }
+  } else if (tipo === "completo") {
+    if (km <= 8) {
+      precioFinal = 600;
+    } else {
+      precioFinal = 600 + (km - 8) * 25;
+    }
+  }
+
+  document.getElementById("resultado").innerHTML =
+    "Ruta: " + origen + " ↔ " + destino + "<br>" +
+    "Distancia: " + km + " km<br>" +
+    "Qué transporta: " + carga + "<br>" +
+    "Tipo de carga: " + (tipo === "sencillo" ? "Flete sencillo" : "Carga completa") + "<br>" +
+    "Precio del flete: $" + precioFinal.toFixed(2) + " MXN";
+}
+</script>
+
+</body>
+</html>
